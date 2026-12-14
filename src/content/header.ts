@@ -1,18 +1,11 @@
 import { HRMS_SUBDOMAIN_URL } from "@/content/hrms";
-import { CRM_SUBDOMAIN_URL } from "@/content/crm-site";
 // The top menu shared by every public page
 export const headerDefaults = {
   homeLabel: "Home",
   homeLink: "/",
   productsLabel: "Products",
-  // Each product appears in the Products drop-down. Sub links show underneath it (e.g. CRM -> EduTech CRM).
+  // Each product appears in the Products drop-down. The CRM menu is added on the CRM subdomain only (see crmHeader).
   products: [
-    {
-      label: "CRM",
-      link: CRM_SUBDOMAIN_URL,
-      description: "Capture every lead and automate follow-ups",
-      subLinks: [] as { label: string; link: string; description: string }[],
-    },
     {
       label: "HRMS",
       link: HRMS_SUBDOMAIN_URL,

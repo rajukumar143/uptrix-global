@@ -16,6 +16,14 @@ export const CRM_SUB_LINKS = [
   { label: "Services", link: servicesUrl("/"), description: "Custom apps, integrations and support" },
 ];
 
+// The CRM product in the menu, shown on the CRM subdomain and the CRM pages only (not on the main website).
+const CRM_PRODUCT = {
+  label: "CRM",
+  link: CRM_SUBDOMAIN_URL,
+  description: "Capture every lead and automate follow-ups",
+  subLinks: CRM_SUB_LINKS,
+};
+
 export function crmHeader<T extends { products: { label: string; subLinks: unknown[] }[] }>(header: T): T {
-  return { ...header, products: header.products.map((p) => (p.label === "CRM" ? { ...p, subLinks: CRM_SUB_LINKS } : p)) } as T;
+  return { ...header, products: [CRM_PRODUCT, ...header.products.filter((p) => p.label !== "CRM")] } as unknown as T;
 }
