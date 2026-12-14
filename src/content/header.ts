@@ -1,4 +1,5 @@
 import { HRMS_SUBDOMAIN_URL } from "@/content/hrms";
+import { CRM_SUBDOMAIN_URL } from "@/content/crm-site";
 // The top menu shared by every public page
 export const headerDefaults = {
   homeLabel: "Home",
@@ -8,22 +9,18 @@ export const headerDefaults = {
   products: [
     {
       label: "CRM",
-      link: "/crm",
+      link: CRM_SUBDOMAIN_URL,
       description: "Capture every lead and automate follow-ups",
-      subLinks: [
-        { label: "College ERP & CRM", link: "/college", description: "Higher education, colleges & universities" },
-        { label: "Real Estate CRM", link: "/crm/real-estate", description: "Builders, brokers and property teams" },
-      ],
+      subLinks: [] as { label: string; link: string; description: string }[],
     },
     {
       label: "HRMS",
       link: HRMS_SUBDOMAIN_URL,
       description: "Payroll, attendance, leave and people records",
-      subLinks: [],
+      subLinks: [] as { label: string; link: string; description: string }[],
     },
   ],
   menuLinks: [
-    { label: "Services", link: "/services" },
     { label: "Blog", link: "/blog" },
     { label: "Contact", link: "/crm/contact" },
   ],

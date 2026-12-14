@@ -1,3 +1,5 @@
+import { crmHeader } from "@/content/crm-site";
+import { crmUrl } from "@/content/crm-site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PulseFooter from "@/components/crm/PulseFooter";
@@ -7,7 +9,7 @@ import { getContent } from "@/lib/content-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = getContent().about;
-  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: "/crm/about" } };
+  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: crmUrl("/about") } };
 }
 
 const audienceColors = ["#3b3fd4", "#22b07d", "#f08a24", "#8b4fd8"];
@@ -19,7 +21,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <Header content={all.header} />
+      <Header content={crmHeader(all.header)} />
       <main>
         {/* Hero */}
         <section

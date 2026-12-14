@@ -8,6 +8,7 @@ import Faq from "@/components/home/Faq";
 import HeroCarousel from "@/components/home/HeroCarousel";
 import { getPageContent, getContent } from "@/lib/content-store";
 import { homeDefaults } from "@/content/home";
+import { HRMS_SUBDOMAIN_URL } from "@/content/hrms";
 
 export const metadata: Metadata = {
   title: "Uptrix Global | Enterprise Business Software, CRM & HRMS",
@@ -17,50 +18,50 @@ export const metadata: Metadata = {
 
 const homeHeroSlides = [
   {
-    eyebrow: "Bespoke Engineering & Custom Software",
-    headingStart: "We Build ",
-    headingHighlight: "Custom Tools",
-    headingEnd: " for Your Business",
-    body: "Tailor-made software, intelligent automations, and enterprise-grade internal systems built specifically to eliminate manual bottlenecks and scale operations.",
-    primaryButtonLabel: "Request Custom Tool",
-    primaryButtonLink: "#custom-tools",
-    secondaryButtonLabel: "Talk to an Architect",
+    eyebrow: "HRMS for Growing Indian Businesses",
+    headingStart: "Run Your People with ",
+    headingHighlight: "One HRMS",
+    headingEnd: "",
+    body: "Employees, attendance, leave, payroll and reports in one multi-tenant platform, with role-based access for every team.",
+    primaryButtonLabel: "Explore HRMS",
+    primaryButtonLink: HRMS_SUBDOMAIN_URL,
+    secondaryButtonLabel: "Book a Demo",
     secondaryButtonLink: "#consultation-form",
-    photoDescription: "Custom business software and engineering team",
+    photoDescription: "HR team using the Uptrix HRMS",
     image: "/images/hero/hero-team.jpg",
   },
   {
-    eyebrow: "Executive BI & Telemetry",
-    headingStart: "Real-Time Telemetry & ",
-    headingHighlight: "Command",
-    headingEnd: " Centers",
-    body: "Consolidate multi-branch revenues, MRR trajectories, and live financial health into a single unified executive screen.",
-    primaryButtonLabel: "View Live Dashboards",
-    primaryButtonLink: "#custom-tools",
-    secondaryButtonLabel: "Request Architecture",
+    eyebrow: "Attendance, Leave & Payroll",
+    headingStart: "Every Employee Record, ",
+    headingHighlight: "Connected",
+    headingEnd: " in One Place",
+    body: "Track attendance, approve leave and run payroll from a single screen. Every change updates the employee record instantly.",
+    primaryButtonLabel: "Explore HRMS",
+    primaryButtonLink: HRMS_SUBDOMAIN_URL,
+    secondaryButtonLabel: "Book a Demo",
     secondaryButtonLink: "#consultation-form",
-    photoDescription: "Executive BI command center",
+    photoDescription: "HRMS attendance and payroll dashboard",
     image: "/images/hero/hero-crm.jpg",
   },
   {
-    eyebrow: "Field Mobility & Offline Sync",
-    headingStart: "GPS Geofenced ",
-    headingHighlight: "Mobile",
-    headingEnd: " Operational Suites",
-    body: "Progressive mobile app tailored for ground executives, featuring GPS-verified visits, offline catalog order booking, and route tracking.",
-    primaryButtonLabel: "Discover Mobile Suite",
-    primaryButtonLink: "#custom-tools",
-    secondaryButtonLabel: "Request Custom Tool",
+    eyebrow: "Employee Self-Service",
+    headingStart: "Let Your Team Handle ",
+    headingHighlight: "HR Tasks",
+    headingEnd: " Themselves",
+    body: "Employees apply for leave, check payslips and update their details, while managers approve requests from their own dashboard.",
+    primaryButtonLabel: "Explore HRMS",
+    primaryButtonLink: HRMS_SUBDOMAIN_URL,
+    secondaryButtonLabel: "Talk to an Expert",
     secondaryButtonLink: "#consultation-form",
-    photoDescription: "Field force and mobile operations app",
+    photoDescription: "Employee self-service on mobile",
     image: "/images/hero/hero-hrms.jpg",
   },
 ];
 
 const homeHeroStats = [
-  { value: "100%", label: "IP Ownership" },
-  { value: "4 Sprints", label: "Idea to Launch" },
-  { value: "0 Code", label: "Bottlenecks" },
+  { value: "5 roles", label: "Role-based access" },
+  { value: "7 departments", label: "Built for every team" },
+  { value: "1 record", label: "Per employee, everywhere" },
 ];
 
 function telHref(tel: string) {

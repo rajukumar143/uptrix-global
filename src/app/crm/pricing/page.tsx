@@ -1,3 +1,5 @@
+import { crmHeader } from "@/content/crm-site";
+import { crmUrl } from "@/content/crm-site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PulseFooter from "@/components/crm/PulseFooter";
@@ -8,7 +10,7 @@ import { getContent } from "@/lib/content-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = getContent().pricing;
-  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: "/crm/pricing" } };
+  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: crmUrl("/pricing") } };
 }
 
 type CellValue = { included: boolean; note: string };
@@ -49,7 +51,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <Header content={all.header} />
+      <Header content={crmHeader(all.header)} />
       <main>
         {/* Hero */}
         <section aria-labelledby="pricing-h" className={`${container} flex flex-col items-center gap-5 pt-[clamp(48px,8vw,96px)] pb-[clamp(36px,5vw,56px)] text-center`}>

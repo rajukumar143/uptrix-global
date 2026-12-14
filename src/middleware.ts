@@ -121,6 +121,76 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`${path}${request.nextUrl.search}`, hrmsOrigin), 307);
   }
 
+  // CRM SUBDOMAIN: crm.uptrixglobal.com (or crm.localhost:3000), like HRMS.
+  // "/" is the CRM home page; "/pricing", "/about" and "/contact" are its pages. Other paths go to the main website.
+  const search = request.nextUrl.search;
+  const isLocalHost = hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".localhost");
+  const isCrm = hostname === "crm.localhost" || hostname === "crm.uptrixglobal.com" || hostname.startsWith("crm.");
+  const CRM_PAGE_SERVED_AS = new Map([
+    ["/", "/crm"],
+    ["/pricing", "/crm/pricing"],
+    ["/about", "/crm/about"],
+    ["/contact", "/crm/contact"],
+  ]);
+  // Old /crm addresses move to the CRM subdomain (on the main site) or to the clean path (on the CRM subdomain).
+  const CRM_CLEAN_PATH = new Map([
+    ["/crm", "/"],
+    ["/crm/pricing", "/pricing"],
+    ["/crm/about", "/about"],
+    ["/crm/contact", "/contact"],
+    ["/crm/college", "/college"],
+    ["/crm/real-estate", "/real-estate"],
+  ]);
+
+  // SERVICES SUBDOMAIN: services.uptrixglobal.com (or services.localhost:3000). "/" is the services page, kept out of search results.
+  const isServices = hostname === "services.localhost" || hostname === "services.uptrixglobal.com" || hostname.startsWith("services.");
+  if (isServices) {
+    if (path === "/") {
+      const response = NextResponse.rewrite(new URL("/services", request.url));
+      response.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return response;
+    }
+    if (path === "/services") return NextResponse.redirect(new URL(`/${search}`, request.url), 308);
+    if (isPathOrChild(path, "/api") || path.startsWith("/images/") || path.startsWith("/fonts/")) {
+      return NextResponse.next();
+    }
+    const mainOrigin = process.env.SITE_URL || (isLocalHost ? "http://localhost:3000" : "https://uptrixglobal.com");
+    return NextResponse.redirect(new URL(`${path}${search}`, mainOrigin), 307);
+  }
+
+  // The College and Real Estate CRM pages open on the CRM subdomain only, and are kept out of search results.
+  const CRM_NOINDEX_PAGES = ["/college", "/real-estate"];
+  if (isCrm && CRM_NOINDEX_PAGES.some((root) => isPathOrChild(path, root))) {
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
+
+  // Hidden pages on the main website: a real 404 status (not a 200 page), with noindex, so search engines drop them.
+  const HIDDEN_PAGES = ["/services", "/college", "/real-estate", "/crm/college", "/crm/real-estate"];
+  if (!isCrm && HIDDEN_PAGES.some((root) => isPathOrChild(path, root))) {
+    return new NextResponse("Not Found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
+  }
+
+  if (isCrm) {
+    const served = CRM_PAGE_SERVED_AS.get(path);
+    if (served) return NextResponse.rewrite(new URL(served, request.url));
+    const clean = CRM_CLEAN_PATH.get(path);
+    if (clean) return NextResponse.redirect(new URL(`${clean}${search}`, request.url), 308);
+    if (isPathOrChild(path, "/api") || path.startsWith("/images/") || path.startsWith("/fonts/")) {
+      return NextResponse.next();
+    }
+    const mainOrigin = process.env.SITE_URL || (isLocalHost ? "http://localhost:3000" : "https://uptrixglobal.com");
+    return NextResponse.redirect(new URL(`${path}${search}`, mainOrigin), 307);
+  }
+
+  // The old /crm addresses on the main website move to the CRM subdomain. The hidden college and real-estate CRM pages stay 404.
+  const crmClean = CRM_CLEAN_PATH.get(path);
+  if (crmClean) {
+    const crmOrigin = process.env.CRM_SITE_URL || (isLocalHost ? "http://crm.localhost:3000" : "https://crm.uptrixglobal.com");
+    return NextResponse.redirect(new URL(`${crmClean}${search}`, crmOrigin), 308);
+  }
+
   // 3. PUBLIC WEBSITE (uptrixglobal.com / localhost:3000):
   // Admin dashboard is strictly hosted on proud.uptrixglobal.com (or proud.localhost:3000).
   // If someone accesses /admin or /admin/* on the public site, redirect them to the proud subdomain!
