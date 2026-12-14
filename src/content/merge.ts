@@ -67,7 +67,13 @@ export function mergeWithDefaults<T>(def: T, value: unknown, key = ""): T {
   if (Array.isArray(d)) {
     if (!Array.isArray(value)) return def;
     const tpl = arrayTemplate(d);
-    return value.slice(0, MAX_ITEMS).map((item) => mergeWithDefaults(tpl, item, key)) as T;
+    // Each saved item fills in its gaps from the default item at the same position. Using the pooled template alone
+    // would copy keys that only one default item has (e.g. HR's "modules") onto every item.
+    return value.slice(0, MAX_ITEMS).map((item, i) => {
+      const own = d[i];
+      const base = own && typeof own === "object" && !Array.isArray(own) ? (own as Json) : tpl;
+      return mergeWithDefaults(base, item, key);
+    }) as T;
   }
   if (d && typeof d === "object") {
     const src = value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};

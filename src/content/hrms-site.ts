@@ -448,9 +448,45 @@ const suiteDefaults = {
 };
 
 const SUBMENU = [
-  { label: "HR Suite", href: "/hr-suite", description: "People, time and policies", icon: "people", accent: "hr" },
-  { label: "IT Suite", href: "/it-suite", description: "Tickets, assets, joiners", icon: "laptop", accent: "it" },
-  { label: "Finance Suite", href: "/finance-suite", description: "Payslips, loans, F&F", icon: "receipt", accent: "finance" },
+  {
+    label: "HR Suite",
+    href: "/hr-suite",
+    description: "People, time and policies",
+    icon: "people",
+    accent: "hr",
+    modules: [
+      { label: "HRIS & Employee Records", href: "/hr-suite#modules" },
+      { label: "Attendance & Leave", href: "/hr-suite#modules" },
+      { label: "Shifts & Rosters", href: "/hr-suite#modules" },
+      { label: "Performance Management", href: "/hr-suite#modules" },
+      { label: "HR Policies & Referrals", href: "/hr-suite#modules" },
+      { label: "AI Employee Assistant", href: "/hr-suite#modules" },
+    ],
+  },
+  {
+    label: "IT Suite",
+    href: "/it-suite",
+    description: "Tickets, assets, joiners",
+    icon: "laptop",
+    accent: "it",
+    modules: [
+      { label: "IT & HR Ticket Management", href: "/it-suite#modules" },
+      { label: "Asset Management", href: "/it-suite#modules" },
+      { label: "Onboarding & Offboarding", href: "/it-suite#modules" },
+    ],
+  },
+  {
+    label: "Finance Suite",
+    href: "/finance-suite",
+    description: "Payslips, loans, F&F",
+    icon: "receipt",
+    accent: "finance",
+    modules: [
+      { label: "Payslip Generator", href: "/finance-suite#modules-title" },
+      { label: "Loans & Advances", href: "/finance-suite#modules-title" },
+      { label: "Employee Exit & F&F", href: "/finance-suite#modules-title" },
+    ],
+  },
 ];
 
 const ORBIT = [

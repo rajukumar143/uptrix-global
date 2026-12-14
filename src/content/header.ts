@@ -10,7 +10,11 @@ export const headerDefaults = {
       label: "HRMS",
       link: HRMS_SUBDOMAIN_URL,
       description: "Payroll, attendance, leave and people records",
-      subLinks: [] as { label: string; link: string; description: string }[],
+      subLinks: [
+        { label: "HR Suite", link: `${HRMS_SUBDOMAIN_URL}/hr-suite`, description: "People, time and policies" },
+        { label: "IT Suite", link: `${HRMS_SUBDOMAIN_URL}/it-suite`, description: "Tickets, assets, joiners" },
+        { label: "Finance Suite", link: `${HRMS_SUBDOMAIN_URL}/finance-suite`, description: "Payslips, loans, F&F" },
+      ] as { label: string; link: string; description: string }[],
     },
   ],
   menuLinks: [

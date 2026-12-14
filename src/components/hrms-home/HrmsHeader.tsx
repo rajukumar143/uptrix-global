@@ -5,13 +5,13 @@ import { APP_URL } from "@/content/hrms";
 
 const panel = "rounded-[28px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_24px_48px_-24px_rgba(16,24,40,0.18)]";
 
-type SubItem = { label: string; href: string; description: string; icon: string; accent: { bg: string; fg: string } };
+type SubItem = { label: string; href: string; description: string; icon: string; accent: { bg: string; fg: string }; modules?: { label: string; href: string }[] };
 export type HeaderNav = { suites: string; day: string; roles: string; setup: string; login: string; demo: string };
 
-// Header for every page on the HRMS subdomain: logo, Suites dropdown and the main actions.
+// Header for every page on the HRMS subdomain: logo, the suite links and the main actions.
 // Below the md breakpoint the links move into a menu button, so phones can still reach every page.
 export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu: SubItem[]; nav: HeaderNav; tint?: string }) {
-  // The menu is the same on every HRMS page: Suites, Log in and Book a demo.
+  // The menu is the same on every HRMS page: the suites, Log in and Book a demo.
   const anchors: { label: string; href: string }[] = [];
   return (
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4 sm:pt-3.5" style={{ background: tint }}>
@@ -22,25 +22,27 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          <details className="relative">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-[#101828] [&::-webkit-details-marker]:hidden">
-              {nav.suites}
-              <Glyph d="m6 9 6 6 6-6" size={14} stroke={2.2} />
-            </summary>
-            <div className={`${panel} absolute top-[calc(100%+12px)] left-1/2 z-40 flex w-[320px] -translate-x-1/2 flex-col gap-0.5 p-2`}>
-              {submenu.map((s) => (
-                <Link key={s.href} href={s.href} className="flex items-center gap-3 rounded-[14px] p-3 hover:bg-[#F3F6FB]">
-                  <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl" style={{ background: s.accent.bg, color: s.accent.fg }}>
-                    <Glyph d={s.icon} size={18} />
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="text-sm font-bold text-[#101828]">{s.label}</span>
-                    <span className="text-[13px] text-[#667085]">{s.description}</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </details>
+          {submenu.map((s) =>
+            s.modules ? (
+              <details key={s.href} className="relative">
+                <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1 px-3 text-sm font-semibold text-[#101828] [&::-webkit-details-marker]:hidden">
+                  {s.label}
+                  <Glyph d="M6 9l6 6 6-6" size={14} stroke={2.2} />
+                </summary>
+                <div className={`${panel} absolute top-[calc(100%+8px)] left-0 z-40 flex w-[260px] flex-col gap-0.5 p-2`}>
+                  {s.modules.map((m) => (
+                    <Link key={m.label} href={m.href} className="rounded-[14px] p-3 text-sm font-semibold text-[#344054] hover:bg-[#F3F6FB]">
+                      {m.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link key={s.href} href={s.href} className="inline-flex min-h-10 items-center px-3 text-sm font-semibold text-[#101828]">
+                {s.label}
+              </Link>
+            ),
+          )}
           {anchors.map((a) => (
             <Link key={a.href} href={a.href} className="inline-flex min-h-10 items-center px-3 text-sm font-semibold text-[#475467]">
               {a.label}
