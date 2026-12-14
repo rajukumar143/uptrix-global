@@ -404,8 +404,6 @@ export const crmLayoutDefaults = {
       {
         heading: "Solutions",
         links: [
-          { label: "College ERP & CRM", link: "/college" },
-          { label: "Real Estate CRM", link: "/crm/real-estate" },
           { label: "Uptrix HRMS", link: HRMS_SUBDOMAIN_URL },
         ],
       },

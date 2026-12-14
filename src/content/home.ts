@@ -303,8 +303,6 @@ export const homeDefaults = {
     productLinks: [
       { label: "HRMS", link: "#hrms" },
       { label: "CRM", link: "/crm" },
-      { label: "College ERP & CRM", link: "/college" },
-      { label: "Real Estate CRM", link: "/crm/real-estate" },
       { label: "Custom Business Tools", link: "/#custom-tools" },
     ],
     companyHeading: "Company",

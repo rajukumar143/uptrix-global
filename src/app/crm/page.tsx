@@ -1,3 +1,5 @@
+import { crmHeader } from "@/content/crm-site";
+import { crmUrl } from "@/content/crm-site";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -24,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.pageTitle,
     description: seo.metaDescription,
-    alternates: { canonical: "/crm" },
+    alternates: { canonical: crmUrl("/") },
     openGraph: {
       title: seo.pageTitle,
       description: seo.metaDescription,
@@ -65,7 +67,7 @@ export default function CrmPage() {
 
   return (
     <>
-      <Header content={all.header} />
+      <Header content={crmHeader(all.header)} />
 
       <main id="top">
         {/* Hero */}

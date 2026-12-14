@@ -1,3 +1,5 @@
+import { crmHeader } from "@/content/crm-site";
+import { crmUrl } from "@/content/crm-site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/crm/ContactForm";
@@ -8,7 +10,7 @@ import { getContent } from "@/lib/content-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = getContent().contact;
-  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: "/crm/contact" } };
+  return { title: seo.pageTitle, description: seo.metaDescription, alternates: { canonical: crmUrl("/contact") } };
 }
 
 export default function ContactPage() {
@@ -23,7 +25,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <Header content={all.header} />
+      <Header content={crmHeader(all.header)} />
       <main>
         <section
           aria-labelledby="contact-h"
