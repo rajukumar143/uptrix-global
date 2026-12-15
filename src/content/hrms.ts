@@ -7,9 +7,9 @@
 export const HRMS_PATH = "/hrms";
 export const APP_URL = "https://hrms.tarunkyadari.in/login";
 
-export const PHONE_DISPLAY = "+91 00000 00000"; // placeholder
-export const PHONE_HREF = "tel:+910000000000"; // placeholder
-export const EMAIL = "sales@example.com"; // placeholder
+export const PHONE_DISPLAY = "+91 9985199299"; // placeholder
+export const PHONE_HREF = "tel:+919985199299"; // placeholder
+export const EMAIL = "uptrixdigital@gmail.com"; // placeholder
 
 export const SEO = {
   title: "Uptrix HRMS | Employee, Attendance, Leave & Payroll Software",

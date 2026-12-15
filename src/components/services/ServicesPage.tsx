@@ -330,8 +330,8 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <a href="mailto:[YOUR EMAIL]" className="mt-auto font-semibold text-white underline underline-offset-4">
-                Or email us at [YOUR EMAIL] →
+              <a href="mailto:uptrixdigital@gmail.com" className="mt-auto font-semibold text-white underline underline-offset-4">
+                Or email us at uptrixdigital@gmail.com →
               </a>
             </div>
 

@@ -391,6 +391,9 @@ export type CrmContent = typeof crmDefaults;
 export const crmLayoutDefaults = {
   footer: {
     tagline: "Uptrix Pulse is the connected CRM for leads, follow-ups and admissions.",
+    address: "Kukatpally, Hyderabad, Telangana 500085",
+    email: "uptrixdigital@gmail.com",
+    phone: "+91 9985199299",
     columns: [
       {
         heading: "Product",

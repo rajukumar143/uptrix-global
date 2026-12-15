@@ -1,5 +1,5 @@
 // Copy for the Services page at /services (main site). Taken from the services design.
-// Placeholders to replace before launch: [YOUR EMAIL], [YOUR PHONE], [YOUR OFFICE ADDRESS],
+// Placeholders to replace before launch: uptrixdigital@gmail.com, +91 9985199299, Kukatpally, Hyderabad, Telangana 500085,
 // the [TIMELINE] values, and the [ADD …] answers in the FAQ.
 
 export const SERVICES_PATH = "/services";

@@ -11,6 +11,9 @@ export default function PulseFooter({ content }: { content: CrmLayoutContent["fo
           <div className="flex flex-col gap-3.5">
             <Image src="/logo-dark.png" alt="Uptrix" width={756} height={235} className="h-[38px] w-auto self-start" />
             <p className="max-w-[240px] text-sm leading-relaxed text-pulse-subtle">{content.tagline}</p>
+            {content.address && <p className="max-w-[240px] text-sm leading-relaxed text-pulse-subtle">{content.address}</p>}
+            {content.email && <a href={`mailto:${content.email}`} className="max-w-[240px] break-all text-sm text-pulse-subtle hover:text-pulse">{content.email}</a>}
+            {content.phone && <a href={`tel:${content.phone.replace(/[^+\d]/g, "")}`} className="text-sm text-pulse-subtle hover:text-pulse">{content.phone}</a>}
           </div>
           {content.columns.map((c, i) => (
             <nav key={i} aria-label={c.heading} className="flex flex-col gap-3">

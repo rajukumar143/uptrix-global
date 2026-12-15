@@ -314,9 +314,9 @@ export const homeDefaults = {
       { label: "Contact", link: "#contact" },
     ],
     contactHeading: "Contact",
-    email: "hello@uptrixglobal.com",
-    phone: "+91 00000 00000",
-    address: "Office address line, City, State 000000, India",
+    email: "uptrixdigital@gmail.com",
+    phone: "+91 9985199299",
+    address: "Kukatpally, Hyderabad, Telangana 500085",
     copyrightText: "Uptrix. All rights reserved.",
     legalLinks: [
       { label: "Privacy Policy", link: "#" },

@@ -11,11 +11,11 @@ export const contactDefaults = {
   },
   details: {
     emailLabel: "Email",
-    email: "hello@uptrixglobal.com",
+    email: "uptrixdigital@gmail.com",
     phoneLabel: "Phone",
-    phone: "+91 00000 00000",
+    phone: "+91 9985199299",
     officeLabel: "Office",
-    office: "Office address, City, State, PIN",
+    office: "Kukatpally, Hyderabad, Telangana 500085",
   },
   cards: [
     { title: "See a demo", body: "A walkthrough of Pulse built around your lead journey.", linkLabel: "Book a demo →", link: "/crm#demo" },
