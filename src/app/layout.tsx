@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/opengraph-image"],
   },
+  // Renders <meta name="google-site-verification"> in the <head> of every page
+  verification: {
+    google: "ghH29DEJhd6EViFjbSGL10LzmGiPv9LpUCbLQxqgibk",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
