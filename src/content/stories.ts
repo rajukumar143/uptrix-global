@@ -30,7 +30,7 @@ export const caseStudiesDefaults = {
     ctaHeading: "Want results like these?",
     ctaBody: "Book a free demo and we'll show you how Uptrix fits the way your team works.",
     ctaButtonLabel: "Book a free demo",
-    ctaButtonLink: "/crm#demo",
+    ctaButtonLink: "/#consultation-form",
   },
   // Turn off "isExample" once a story is about a real customer. The slug is the web address: /case-studies/<slug>
   studies: [
@@ -281,7 +281,7 @@ export const videoTestimonialsDefaults = {
     ctaHeading: "Want to be our next success story?",
     ctaBody: "Book a free demo and see Uptrix with your own data.",
     ctaButtonLabel: "Book a free demo",
-    ctaButtonLink: "/crm#demo",
+    ctaButtonLink: "/#consultation-form",
   },
   // Paste a YouTube link (normal, youtu.be or Shorts). Videos without a link stay hidden from the website.
   videos: [

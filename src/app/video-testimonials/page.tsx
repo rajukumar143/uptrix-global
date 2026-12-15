@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { btnPrimary, container, eyebrow, h1 } from "@/components/crm/styles";
+import { btnPrimary, container, eyebrow, h1 } from "@/components/site/styles";
 import VideoCard from "@/components/site/VideoCard";
 import { youtubeId } from "@/content/stories";
 import { getContent } from "@/lib/content-store";

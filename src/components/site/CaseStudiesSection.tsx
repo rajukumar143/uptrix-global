@@ -2,7 +2,7 @@ import StoryCard from "@/components/site/StoryCard";
 import CardsCarousel from "@/components/site/CardsCarousel";
 import { liveStudies } from "@/content/stories";
 import { getContent } from "@/lib/content-store";
-import { container } from "@/components/crm/styles";
+import { container } from "@/components/site/styles";
 
 const matches = (product: string, filter: string) =>
   !filter.trim() || product.toLowerCase().includes(filter.trim().toLowerCase());

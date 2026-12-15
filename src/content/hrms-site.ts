@@ -470,9 +470,9 @@ const SUBMENU = [
     icon: "laptop",
     accent: "it",
     modules: [
-      { label: "IT & HR Ticket Management", href: "/it-suite#modules" },
-      { label: "Asset Management", href: "/it-suite#modules" },
-      { label: "Onboarding & Offboarding", href: "/it-suite#modules" },
+      { label: "IT & HR Ticket Management", href: "/it-suite#tickets" },
+      { label: "Asset Management", href: "/it-suite#assets" },
+      { label: "Onboarding & Offboarding", href: "/it-suite#transitions" },
     ],
   },
   {
@@ -651,9 +651,9 @@ const HOME_TEXT = {
     headline: "Bring HR, IT and Finance onto one record.",
     lead: "Explore every screen in the live demo, 1-click logins, no sign-up.",
     tagline: "HR, IT and Finance suites on one employee record, with an AI assistant that answers your team’s everyday questions.",
-    email: "[YOUR EMAIL]",
-    phone: "[YOUR PHONE]",
-    address: "[YOUR OFFICE ADDRESS]",
+    email: "uptrixdigital@gmail.com",
+    phone: "+91 9985199299",
+    address: "Kukatpally, Hyderabad, Telangana 500085",
     social: ["LinkedIn", "X", "YouTube", "Instagram"],
     hrModules: [
       { label: "Employee records (HRIS)", href: "/hr-suite" },

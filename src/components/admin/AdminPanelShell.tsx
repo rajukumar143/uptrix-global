@@ -17,15 +17,9 @@ const HRMS_PART_LINKS = [
 const PAGE_ICONS: Record<string, string> = {
   header: "🧭",
   home: "🏠",
-  crm: "💼",
-  college: "🎓",
-  crmRealEstate: "🏢",
   caseStudies: "📈",
   videoTestimonials: "🎬",
   reviews: "⭐",
-  pricing: "💳",
-  about: "🏛️",
-  contact: "📞",
   blog: "📰",
   crmLayout: "📑",
   tracking: "🎯",
@@ -51,7 +45,6 @@ export default function AdminPanelShell({
   const [searchFilter, setSearchFilter] = useState("");
   const isPagesActive = pathname.startsWith("/admin/pages");
   const [pagesDropdownOpen, setPagesDropdownOpen] = useState(isPagesActive);
-  const [industryDropdownOpen, setIndustryDropdownOpen] = useState(true);
   const [topbarPagesOpen, setTopbarPagesOpen] = useState(false);
   const topbarRef = useRef<HTMLDivElement>(null);
 
@@ -289,68 +282,6 @@ export default function AdminPanelShell({
                 </span>
               </Link>
             </nav>
-          </div>
-
-          {/* Quick Industry Shortcuts */}
-          <div>
-            <button
-              type="button"
-              onClick={() => setIndustryDropdownOpen((prev) => !prev)}
-              aria-expanded={industryDropdownOpen}
-              className="w-full px-3 pb-1.5 text-[10px] font-bold tracking-wider text-slate-400 hover:text-slate-200 uppercase flex items-center justify-between cursor-pointer transition select-none group"
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="text-slate-500 group-hover:text-slate-300">Industry Portals</span>
-                <svg
-                  className={`h-3 w-3 text-slate-500 group-hover:text-slate-300 transition-transform duration-200 ${
-                    industryDropdownOpen ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
-              <span className="text-[9px] text-teal-400 font-mono font-normal">Active</span>
-            </button>
-
-            {industryDropdownOpen && (
-              <nav className="space-y-1">
-                <Link
-                  href="/admin/pages/crmRealEstate"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`group flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
-                    pathname === "/admin/pages/crmRealEstate"
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "text-slate-300 hover:bg-slate-900 hover:text-white"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-sm">🏢</span>
-                    <span>Real Estate CRM</span>
-                  </div>
-                  <span className="rounded bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 text-[9px] font-bold text-emerald-400">
-                    NEW
-                  </span>
-                </Link>
-
-                <Link
-                  href="/admin/pages/crm"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`group flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
-                    pathname === "/admin/pages/crm"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-slate-300 hover:bg-slate-900 hover:text-white"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-sm">💼</span>
-                    <span>Pulse Sales CRM</span>
-                  </div>
-                </Link>
-              </nav>
-            )}
           </div>
 
           {/* Website Content / Pages Dropdown */}

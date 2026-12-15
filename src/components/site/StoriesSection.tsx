@@ -328,7 +328,7 @@ export default function StoriesSection({
                   </span>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
-                      href="/crm#demo"
+                      href="/#consultation-form"
                       onClick={() => setShowVideoPopup(false)}
                       className="flex-1 text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 transition shadow-sm"
                     >

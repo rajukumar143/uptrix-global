@@ -197,7 +197,7 @@ export default function PostEditor({
     else if (key === "bold") wrap("**", "**", "bold text");
     else if (key === "italic") wrap("_", "_", "italic text");
     else if (key === "link") {
-      const url = window.prompt("Link to (e.g. /crm/pricing or https://…):", "https://");
+      const url = window.prompt("Link to (e.g. /blog or https://…):", "https://");
       if (url) wrap("[", `](${url.trim()})`, "link text");
     } else if (key === "ul") linePrefix("- ", "List item");
     else if (key === "ol") linePrefix("1. ", "First step");
@@ -360,7 +360,7 @@ export default function PostEditor({
               <li>## Section heading</li>
               <li>### Sub-heading</li>
               <li>**bold** and _italic_</li>
-              <li>[link text](/crm/pricing)</li>
+              <li>[link text](/blog)</li>
               <li>- bullet point</li>
               <li>1. numbered step</li>
               <li>&gt; quote</li>

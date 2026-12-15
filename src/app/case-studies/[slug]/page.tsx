@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { btnPrimary, container } from "@/components/crm/styles";
+import { btnPrimary, container } from "@/components/site/styles";
 import VideoCard from "@/components/site/VideoCard";
 import { liveStudies, youtubeId } from "@/content/stories";
 import { getContent } from "@/lib/content-store";

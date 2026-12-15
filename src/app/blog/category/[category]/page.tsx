@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostCard from "@/components/blog/PostCard";
-import { container, eyebrow, h1 } from "@/components/crm/styles";
+import { container, eyebrow, h1 } from "@/components/site/styles";
 import { categorySlug, getCategories, getPublishedPosts } from "@/lib/blog-store";
 import { getContent } from "@/lib/content-store";
 

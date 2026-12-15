@@ -1,7 +1,6 @@
-import { crmHeader } from "@/content/crm-site";
 import { servicesUrl } from "@/content/services-site";
 import type { Metadata } from "next";
-import PulseFooter from "@/components/crm/PulseFooter";
+import PulseFooter from "@/components/site/PulseFooter";
 import ServicesPage from "@/components/services/ServicesPage";
 import Header from "@/components/site/Header";
 import { SERVICES_PATH, SERVICES_SEO } from "@/content/services";
@@ -24,7 +23,7 @@ export default function ServicesRoute() {
   const { header, crmLayout } = getContent();
   return (
     <>
-      <Header content={crmHeader(header)} />
+      <Header content={header} />
       <main>
         <ServicesPage />
       </main>

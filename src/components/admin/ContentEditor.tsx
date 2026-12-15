@@ -48,11 +48,6 @@ const LABELS: Record<string, string> = {
   customBodyScript: "Custom Body Tracking Scripts (HTML/JS inside <body>)",
   globalTracking: "Global Tracking (All Pages)",
   homePage: "Home Page (/)",
-  collegePage: "College Page (/college)",
-  realEstatePage: "Real Estate CRM (/crm/real-estate)",
-  crmPage: "Pulse CRM (/crm)",
-  pricingPage: "Pricing Page (/crm/pricing)",
-  contactPage: "Contact Page (/crm/contact)",
   blogPage: "Blog (/blog)",
   googleAdsConversionId: "Google Ads Conversion ID (e.g. AW-XXXXXXXXXX/conversion_label)",
   metaEvent: "Meta Pixel Event Name (e.g. Lead, Contact, ViewContent, CompleteRegistration, PageView)",
@@ -111,11 +106,6 @@ const SECTION_DETAILS: Record<string, { icon: string; description: string }> = {
   footer: { icon: "⌄", description: "Footer links and contact details" },
   globalTracking: { icon: "🌐", description: "Global tracking tags loaded across every page of the website" },
   homePage: { icon: "🏠", description: "Dedicated conversion tags and pixels for Home (/)" },
-  collegePage: { icon: "🎓", description: "Dedicated conversion tags and pixels for College ERP (/college)" },
-  realEstatePage: { icon: "🏢", description: "Dedicated conversion tags and pixels for Real Estate CRM (/crm/real-estate)" },
-  crmPage: { icon: "💼", description: "Dedicated conversion tags and pixels for Pulse Sales CRM (/crm)" },
-  pricingPage: { icon: "💳", description: "Dedicated conversion tags and pixels for Pricing (/crm/pricing)" },
-  contactPage: { icon: "📞", description: "Dedicated conversion tags and pixels for Contact & Demo (/crm/contact)" },
   blogPage: { icon: "📰", description: "Dedicated conversion tags and pixels for Blog (/blog)" },
 };
 
@@ -293,11 +283,11 @@ function Field({ name, path, value, defaults, onChange, hideLabel }: FieldProps)
             aria-label={hideLabel ? label : undefined}
             value={value}
             onChange={(e) => onChange(path, e.target.value)}
-            placeholder={link ? "e.g. /crm/contact, #demo or https://…" : undefined}
+            placeholder={link ? "e.g. /#consultation-form, #demo or https://…" : undefined}
             className={inputCls}
           />
         )}
-        {link && <p className="text-xs text-slate-500">A page on this site (/crm/pricing), a section (#demo), a full web address, mailto: or tel:.</p>}
+        {link && <p className="text-xs text-slate-500">A page on this site (/blog), a section (#demo), a full web address, mailto: or tel:.</p>}
         {hasToken && <p className="text-xs text-slate-500">Keep the words in {"{curly brackets}"}, they are replaced with what the visitor typed.</p>}
       </div>
     );

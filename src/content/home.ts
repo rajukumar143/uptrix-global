@@ -37,7 +37,7 @@ export const homeDefaults = {
       headingEnd: "",
       body: "Track every deal, automate follow-ups, and close faster, all from one simple CRM built for growing teams.",
       primaryButtonLabel: "Discover CRM",
-      primaryButtonLink: "/crm",
+      primaryButtonLink: "/#consultation-form",
       secondaryButtonLabel: "",
       secondaryButtonLink: "",
       photoDescription: "Indian sales professional on a call with a sales pipeline on screen",
@@ -83,7 +83,7 @@ export const homeDefaults = {
     heading: "Close More Deals, Effortlessly",
     body: "Capture every lead, nurture every relationship, and give your sales team one clear view of the pipeline.",
     buttonLabel: "Explore CRM",
-    buttonLink: "/crm",
+    buttonLink: "/#consultation-form",
     screenshotLabel: "CRM pipeline screenshot",
     features: [
       { title: "Lead & Contact Management", body: "Every customer and prospect in one place." },
@@ -126,7 +126,7 @@ export const homeDefaults = {
       {
         tabLabel: "Uptrix CRM",
         buttonLabel: "Explore CRM",
-        buttonLink: "/crm",
+        buttonLink: "/#consultation-form",
         screenshotLabel: "CRM product screenshot",
         points: [
           "Lead capture from web forms and campaigns",
@@ -302,7 +302,6 @@ export const homeDefaults = {
     productsHeading: "Products",
     productLinks: [
       { label: "HRMS", link: "#hrms" },
-      { label: "CRM", link: "/crm" },
       { label: "Custom Business Tools", link: "/#custom-tools" },
     ],
     companyHeading: "Company",
@@ -314,9 +313,9 @@ export const homeDefaults = {
       { label: "Contact", link: "#contact" },
     ],
     contactHeading: "Contact",
-    email: "hello@uptrixglobal.com",
-    phone: "+91 00000 00000",
-    address: "Office address line, City, State 000000, India",
+    email: "uptrixdigital@gmail.com",
+    phone: "+91 9985199299",
+    address: "Kukatpally, Hyderabad, Telangana 500085",
     copyrightText: "Uptrix. All rights reserved.",
     legalLinks: [
       { label: "Privacy Policy", link: "#" },

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <h1 className="mt-8 text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
       <p className="mt-4 leading-relaxed text-pulse-muted">
         This page describes how information submitted through the Uptrix website is used. Please contact us through our{" "}
-        <Link href="/crm/contact" className="font-semibold text-pulse hover:underline">contact page</Link> with privacy questions.
+        <Link href="/#consultation-form" className="font-semibold text-pulse hover:underline">contact page</Link> with privacy questions.
       </p>
       <div className="mt-10 space-y-8 leading-relaxed text-pulse-muted">
         <section>
