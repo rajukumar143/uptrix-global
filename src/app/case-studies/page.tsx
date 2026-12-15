@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { container, eyebrow, h1 } from "@/components/crm/styles";
+import { container, eyebrow, h1 } from "@/components/site/styles";
 import StoryCard from "@/components/site/StoryCard";
 import { liveStudies } from "@/content/stories";
 import { getContent } from "@/lib/content-store";

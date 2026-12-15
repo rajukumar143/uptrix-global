@@ -32,7 +32,6 @@ export function SitemapTable({
       const path = urlStr.replace(siteBaseUrl, "") || "/";
       let cat = "Page";
       if (path === "/") cat = "Home";
-      else if (path.startsWith("/college") || path.startsWith("/real-estate") || path.startsWith("/crm")) cat = "Solutions";
       else if (path.startsWith("/blog")) cat = path.includes("/category/") ? "Blog Category" : "Blog Post";
       else if (path.startsWith("/case-studies")) cat = "Case Study";
       else if (path === "/privacy" || path === "/terms") cat = "Legal";

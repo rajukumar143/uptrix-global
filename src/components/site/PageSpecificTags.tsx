@@ -12,12 +12,7 @@ type Props = {
 function getActivePageConfig(pathname: string, tracking: TrackingContent) {
   if (!tracking) return null;
   if (pathname === "/") return tracking.homePage;
-  if (pathname.startsWith("/college")) return tracking.collegePage;
-  if (pathname.startsWith("/crm/real-estate")) return tracking.realEstatePage;
-  if (pathname === "/crm/pricing" || pathname === "/pricing") return tracking.pricingPage;
-  if (pathname === "/crm/contact" || pathname === "/contact") return tracking.contactPage;
   if (pathname.startsWith("/blog")) return tracking.blogPage;
-  if (pathname.startsWith("/crm")) return tracking.crmPage;
   return null;
 }
 

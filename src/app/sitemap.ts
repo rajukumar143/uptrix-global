@@ -1,4 +1,3 @@
-import { crmUrl } from "@/content/crm-site";
 import type { MetadataRoute } from "next";
 import { liveStudies } from "@/content/stories";
 import { getCategories, getPublishedPosts } from "@/lib/blog-store";
@@ -15,12 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages: MetadataRoute.Sitemap = [
     { url: siteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: crmUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: siteUrl("/case-studies"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: siteUrl("/video-testimonials"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: crmUrl("/pricing"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: crmUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: crmUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: siteUrl("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: siteUrl("/terms"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: siteUrl("/blog"), lastModified: latest, changeFrequency: "daily", priority: 0.8 },

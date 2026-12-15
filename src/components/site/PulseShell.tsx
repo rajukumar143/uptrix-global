@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { pulseFontClasses } from "@/app/pulse-fonts";
-import PulseFooter from "@/components/crm/PulseFooter";
+import PulseFooter from "@/components/site/PulseFooter";
 import Header from "@/components/site/Header";
 import { getContent } from "@/lib/content-store";
 

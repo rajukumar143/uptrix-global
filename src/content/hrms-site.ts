@@ -470,9 +470,9 @@ const SUBMENU = [
     icon: "laptop",
     accent: "it",
     modules: [
-      { label: "IT & HR Ticket Management", href: "/it-suite#modules" },
-      { label: "Asset Management", href: "/it-suite#modules" },
-      { label: "Onboarding & Offboarding", href: "/it-suite#modules" },
+      { label: "IT & HR Ticket Management", href: "/it-suite#tickets" },
+      { label: "Asset Management", href: "/it-suite#assets" },
+      { label: "Onboarding & Offboarding", href: "/it-suite#transitions" },
     ],
   },
   {

@@ -11,7 +11,7 @@ export function isLinkKey(key: string) {
   return /link$/i.test(key);
 }
 
-// Links may be site paths (/crm), anchors (#demo), web addresses, email or phone links. Anything
+// Links may be site paths (/blog), anchors (#demo), web addresses, email or phone links. Anything
 // else (e.g. "javascript:") is dropped so a link can never run code.
 export function safeLink(v: string) {
   const s = v.trim();

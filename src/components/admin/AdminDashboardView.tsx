@@ -17,24 +17,6 @@ interface AdminDashboardViewProps {
 }
 
 const CATEGORY_MAP: Record<string, { label: string; icon: string; tag: string; tagColor: string }> = {
-  crmRealEstate: {
-    label: "Industry CRM",
-    icon: "🏢",
-    tag: "High Priority",
-    tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
-  crm: {
-    label: "Industry CRM",
-    icon: "💼",
-    tag: "Flagship",
-    tagColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  },
-  college: {
-    label: "Industry CRM",
-    icon: "🎓",
-    tag: "Education",
-    tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
   home: {
     label: "Core Platform",
     icon: "🏠",
@@ -64,24 +46,6 @@ const CATEGORY_MAP: Record<string, { label: string; icon: string; tag: string; t
     icon: "⭐",
     tag: "Social Proof",
     tagColor: "bg-amber-50 text-amber-700 border-amber-200",
-  },
-  pricing: {
-    label: "Core Platform",
-    icon: "💳",
-    tag: "Revenue",
-    tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
-  about: {
-    label: "Core Platform",
-    icon: "🏛️",
-    tag: "Company",
-    tagColor: "bg-slate-100 text-slate-700 border-slate-200",
-  },
-  contact: {
-    label: "Core Platform",
-    icon: "📞",
-    tag: "Support",
-    tagColor: "bg-cyan-50 text-cyan-700 border-cyan-200",
   },
   blog: {
     label: "Core Platform",

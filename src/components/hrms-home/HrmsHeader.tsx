@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Glyph } from "@/components/suites/parts";
-import { APP_URL } from "@/content/hrms";
 
 const panel = "rounded-[28px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_24px_48px_-24px_rgba(16,24,40,0.18)]";
 
@@ -51,12 +50,6 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="hidden min-h-10 items-center px-3 text-sm font-semibold text-[#475467] sm:inline-flex">
-            {nav.login}
-          </a>
-          <Link href="/#demo" className="inline-flex min-h-10 items-center rounded-xl bg-[#3F289D] px-3.5 text-sm font-bold whitespace-nowrap text-white sm:px-4">
-            {nav.demo}
-          </Link>
 
           {/* Phone menu */}
           <details className="relative md:hidden">
@@ -78,9 +71,6 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
                   {a.label}
                 </Link>
               ))}
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="rounded-[14px] p-3 text-sm font-semibold text-[#344054] hover:bg-[#F3F6FB]">
-                {nav.login}
-              </a>
             </div>
           </details>
         </div>

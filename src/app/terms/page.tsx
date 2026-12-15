@@ -32,7 +32,7 @@ export default function TermsPage() {
         </section>
         <section>
           <h2 className="text-xl font-bold text-pulse-night">Contact</h2>
-          <p className="mt-2">Questions about these terms can be sent through our <Link href="/crm/contact" className="font-semibold text-pulse hover:underline">contact page</Link>.</p>
+          <p className="mt-2">Questions about these terms can be sent through our <Link href="/#consultation-form" className="font-semibold text-pulse hover:underline">contact page</Link>.</p>
         </section>
       </div>
       <p className="mt-10 border-t border-pulse-line pt-5 text-sm text-pulse-faint">These terms are a website-use summary and should be reviewed by Uptrix&apos;s legal adviser before being relied on as a complete legal agreement.</p>

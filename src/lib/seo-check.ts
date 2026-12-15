@@ -63,7 +63,7 @@ export function analyzeSeo(p: SeoInput): { checks: Check[]; score: number } {
       label: `Keyword used ${kwCount} time${kwCount === 1 ? "" : "s"} (${density.toFixed(1)}%, aim for 0.5–2.5%)`,
       tip: "Use the keyword naturally. Too few and Google may miss the topic; too many looks like spam.",
     },
-    { ok: internal > 0, label: `Links to your own pages (${internal})`, tip: "Link to related pages, e.g. [our pricing](/crm/pricing) or another blog post." },
+    { ok: internal > 0, label: `Links to your own pages (${internal})`, tip: "Link to related pages, e.g. [our blog](/blog) or another blog post." },
     { ok: external > 0 ? true : "warn", label: `Links to other trusted websites (${external})`, tip: "Linking to a good source for a fact or statistic builds trust." },
     { ok: p.coverSrc !== "" && p.coverAlt.trim() !== "", label: "Cover image with alt text", tip: "Add a cover image and describe it in the alt text. It shows when the post is shared." },
     {

@@ -32,7 +32,7 @@ export const blogDefaults = {
     heading: "See Uptrix Pulse with your own process",
     body: "Book a 30-minute walkthrough and see how Pulse turns every lead into an enrollment.",
     buttonLabel: "Book a Demo",
-    buttonLink: "/crm#demo",
+    buttonLink: "/#consultation-form",
   },
   organization: {
     name: "Uptrix",
