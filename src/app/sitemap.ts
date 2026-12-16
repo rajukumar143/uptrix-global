@@ -2,13 +2,26 @@ import type { MetadataRoute } from "next";
 import { liveStudies } from "@/content/stories";
 import { getCategories, getPublishedPosts } from "@/lib/blog-store";
 import { getContent } from "@/lib/content-store";
+import { currentHostKind, hrmsSiteUrl } from "@/lib/host";
 import { siteUrl } from "@/lib/site";
 
 // Rebuilt every hour, and straight away when a post is saved, so Google sees new articles quickly
 export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+
+  // The HRMS subdomain lists its own pages. The services subdomain is kept out of search results, so it has none.
+  const kind = await currentHostKind();
+  if (kind === "services") return [];
+  if (kind === "hrms") {
+    return [
+      { url: hrmsSiteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+      { url: hrmsSiteUrl("/hr-suite"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+      { url: hrmsSiteUrl("/it-suite"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+      { url: hrmsSiteUrl("/finance-suite"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ];
+  }
   const posts = getPublishedPosts().filter((p) => !p.noindex && !p.canonicalUrl);
   const latest = posts[0] ? new Date(posts[0].updatedAt) : now;
 
