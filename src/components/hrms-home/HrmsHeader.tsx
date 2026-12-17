@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Glyph } from "@/components/suites/parts";
+import CloseOtherMenus from "@/components/hrms-home/CloseOtherMenus";
 
 const panel = "rounded-[28px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_24px_48px_-24px_rgba(16,24,40,0.18)]";
 
@@ -13,6 +14,8 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
   // The menu is the same on every HRMS page: the suites, Log in and Book a demo.
   const anchors: { label: string; href: string }[] = [];
   return (
+    <>
+    <CloseOtherMenus />
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4 sm:pt-3.5" style={{ background: tint }}>
       <div className={`${panel} mx-auto flex max-w-[1132px] items-center justify-between gap-2 rounded-[20px] bg-white/90 py-2 pr-2 pl-3 backdrop-blur sm:gap-3 sm:pl-4`}>
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[#101828]">
@@ -28,7 +31,7 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
                   {s.label}
                   <Glyph d="M6 9l6 6 6-6" size={14} stroke={2.2} />
                 </summary>
-                <div className={`${panel} absolute top-[calc(100%+8px)] left-0 z-40 flex w-[260px] flex-col gap-0.5 p-2`}>
+                <div className={`${panel} absolute top-[calc(100%+8px)] right-0 z-40 flex w-max min-w-[220px] max-w-[260px] flex-col gap-0.5 p-2`}>
                   {s.modules.map((m) => (
                     <Link key={m.label} href={m.href} className="rounded-[14px] p-3 text-sm font-semibold text-[#344054] hover:bg-[#F3F6FB]">
                       {m.label}
@@ -76,5 +79,6 @@ export default function HrmsHeader({ submenu, nav, tint = "#F3F6FB" }: { submenu
         </div>
       </div>
     </header>
+    </>
   );
 }

@@ -83,7 +83,7 @@ export function middleware(request: NextRequest) {
   // HRMS SUBDOMAIN: hrms.uptrixglobal.com (or hrms.localhost:3000).
   // "/" shows the HRMS home page; the three suite pages are its submenu. Everything else goes back to the home page.
   const isHrms = hostname === "hrms.localhost" || hostname === "hrms.uptrixglobal.com" || hostname.startsWith("hrms.");
-  const HRMS_PAGES = ["/hr-suite", "/it-suite", "/finance-suite"];
+  const HRMS_PAGES = ["/hr-suite", "/it-suite", "/finance-suite", "/ai-assistant"];
 
   if (isHrms) {
     if (path === "/") {
@@ -98,6 +98,12 @@ export function middleware(request: NextRequest) {
     }
     if (path === "/it-suite" || path === "/it-suite/") {
       return NextResponse.rewrite(new URL("/hrms-site/it", request.url));
+    }
+    if (path === "/finance-suite" || path === "/finance-suite/") {
+      return NextResponse.rewrite(new URL("/hrms-site/finance", request.url));
+    }
+    if (path === "/ai-assistant" || path === "/ai-assistant/") {
+      return NextResponse.rewrite(new URL("/hrms-site/ai", request.url));
     }
     if (path === "/it-suite.html") {
       return NextResponse.redirect(new URL("/it-suite", request.url), 308);

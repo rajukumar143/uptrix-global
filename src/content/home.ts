@@ -50,18 +50,14 @@ export const homeDefaults = {
   ],
   trustBar: {
     heading: "Trusted by Businesses Across India",
-    clientNames: ["Nexora", "Vistara", "BrightPath", "Kaveri Foods", "Sarthi", "Indus Fintech", "Tarang", "Meridian", "Orbit", "Saffron Labs"],
+    clientNames: ["White Scholars", "AlignGrad", "BrightPath", "Kaveri Foods", "Sarthi", "Indus Fintech", "Tarang", "Meridian", "Orbit", "Saffron Labs"],
     clientLogos: [
-      { name: "Nexora", logoUrl: "" },
-      { name: "Vistara", logoUrl: "" },
-      { name: "BrightPath", logoUrl: "" },
-      { name: "Kaveri Foods", logoUrl: "" },
-      { name: "Sarthi", logoUrl: "" },
-      { name: "Indus Fintech", logoUrl: "" },
-      { name: "Tarang", logoUrl: "" },
-      { name: "Meridian", logoUrl: "" },
-      { name: "Orbit", logoUrl: "" },
-      { name: "Saffron Labs", logoUrl: "" },
+      { name: "White Scholars", logoUrl: "/images/clients/white-scholars.webp" },
+      { name: "AlignGrad", logoUrl: "/images/clients/aligngrad.png" },
+      { name: "Wordmark logo", logoUrl: "/images/clients/wordmark.svg" },
+      { name: "Growth Intelli Labs", logoUrl: "/images/clients/growth-intelli-labs.webp" },
+      { name: "Leapfront", logoUrl: "/images/clients/leapfront.png" },
+      { name: "Navigate Path Academy", logoUrl: "/images/clients/navigate-path-academy.png" },
     ],
   },
   hrmsSection: {
