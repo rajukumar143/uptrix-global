@@ -53,7 +53,7 @@ export default function LogoMarquee({
                     <img
                       src={l.logoUrl}
                       alt={l.name || "Client logo"}
-                      className="h-7 w-auto max-w-[150px] object-contain grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300"
+                      className="h-7 w-auto max-w-[150px] object-contain"
                     />
                   </div>
                 ) : (

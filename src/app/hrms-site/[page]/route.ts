@@ -6,7 +6,7 @@ import { renderHrmsTemplate } from "@/lib/hrms-template";
 
 export const dynamic = "force-dynamic";
 
-const PAGES = ["home", "hr", "it"];
+const PAGES = ["home", "hr", "it", "finance", "ai"];
 
 const SIZES = [50, 100, 250, 500];
 
