@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getPageContent } from "@/lib/content-store";
 import { renderHrmsTemplate } from "@/lib/hrms-template";
+import { HRMS_WELCOME_POPUP } from "@/lib/hrms-welcome-popup";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pag
   if (page === "hr") data.sizes = hrSizes();
   if (page === "it") data.sizes = itSizes();
   const html = renderHrmsTemplate(template, data);
-  return new Response(html, {
+  // The logo goes back to the main site on every HRMS page.
+  const mainSite = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://uptrixglobal.com").replace(/\/$/, "");
+  const withLogo = html.replace(/__MAIN_SITE__/g, mainSite).replace(/(<a href=")[^"]*(" aria-label="Uptrix home")/g, `$1${mainSite}/$2`);
+  // Welcome popup with the enquiry form, shown once per browser session.
+  const finalHtml = withLogo.replace("</body>", `${HRMS_WELCOME_POPUP}</body>`);
+  return new Response(finalHtml, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
   });
 }

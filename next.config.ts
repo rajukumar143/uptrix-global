@@ -13,10 +13,17 @@ const securityHeaders = [
       `script-src 'self' 'unsafe-inline'${developmentScriptSource} https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://www.googletagmanager.com; ` +
       "style-src 'self' 'unsafe-inline'; font-src 'self' data:; " +
       "img-src 'self' data: blob: https://i.ytimg.com https://img.youtube.com https://images.unsplash.com https://www.google-analytics.com; " +
-      "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; " +
+      "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; " +
       "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com;",
   },
 ];
+
+// Standalone demo pages under /demo/ may be framed by this same site only (used for the Finance hero preview).
+const demoFrameHeaders = securityHeaders.map((h) =>
+  h.key === "X-Frame-Options" ? { key: h.key, value: "SAMEORIGIN" }
+  : h.key === "Content-Security-Policy" ? { key: h.key, value: h.value.replace("frame-ancestors 'none'", "frame-ancestors 'self'") }
+  : h
+);
 
 if (process.env.NODE_ENV === "production") {
   securityHeaders.push({ key: "Strict-Transport-Security", value: "max-age=31536000" });
@@ -43,6 +50,10 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/demo/:path*",
+        headers: demoFrameHeaders,
       },
     ];
   },

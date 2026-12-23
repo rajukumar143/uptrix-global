@@ -22,7 +22,7 @@ const leadSchema = z.object({
   name: z.string().min(1).max(120),
   company: z.string().max(150),
   email: z.string().max(150),
-  phone: z.string().min(1).max(40),
+  phone: z.string().max(40),
   businessType: z.string().max(120).optional(),
   solveProblem: z.string().max(600).optional(),
   pageUrl: z.string().max(400).optional(),

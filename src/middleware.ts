@@ -111,6 +111,12 @@ export function middleware(request: NextRequest) {
     if (path.startsWith("/images/") || path.startsWith("/fonts/")) {
       return NextResponse.next();
     }
+    if (path.startsWith("/demo/")) {
+      return NextResponse.next();
+    }
+    if (path === "/api/lead") {
+      return NextResponse.next();
+    }
     if (HRMS_PAGES.some((root) => isPathOrChild(path, root))) {
       return NextResponse.next();
     }
