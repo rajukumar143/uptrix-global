@@ -9,6 +9,7 @@ export type Lead = {
   source: string; // where the form was filled in, e.g. "Real Estate Demo", "College ERP Tour"
   name: string; // Lead's name
   company: string; // Company / Institution name
+  location?: string; // Company location (city, country)
   email: string; // Gmail / Email address
   phone: string; // Mobile / WhatsApp number
   businessType?: string; // Business type (e.g. Real Estate Developer, College / Higher Ed, etc.)
@@ -21,6 +22,7 @@ const leadSchema = z.object({
   source: z.string().max(150),
   name: z.string().min(1).max(120),
   company: z.string().max(150),
+  location: z.string().max(150).optional(),
   email: z.string().max(150),
   phone: z.string().max(40),
   businessType: z.string().max(120).optional(),

@@ -40,7 +40,10 @@ export function middleware(request: NextRequest) {
   }
 
   // Detect Host / Subdomain (supports local port forwarding and reverse proxies)
-  const rawHost = request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host || "";
+  // Requests through a Cloudflare quick tunnel (*.trycloudflare.com) use the Host header set by cloudflared, so the tunnel name does not hide the real site.
+  const forwardedHost = request.headers.get("x-forwarded-host") || "";
+  const throughTunnel = forwardedHost.toLowerCase().endsWith(".trycloudflare.com");
+  const rawHost = (!throughTunnel && forwardedHost) || request.headers.get("host") || request.nextUrl.host || "";
   const hostname = rawHost.toLowerCase().split(":")[0];
 
   // 1. OLD ADMIN SUBDOMAIN: admin.localhost or admin.uptrixglobal.com -> Redirect to proud.

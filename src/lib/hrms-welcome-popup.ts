@@ -32,6 +32,7 @@ export const HRMS_WELCOME_POPUP = `
       <label>Name*<input name="name" type="text" autocomplete="name" placeholder="Your name"></label>
       <label>Work email*<input name="email" type="email" autocomplete="email" placeholder="you@company.com"></label>
       <label>Company name*<input name="company" type="text" autocomplete="organization" placeholder="Your company"></label>
+      <label>Company location*<input name="location" type="text" autocomplete="address-level2" placeholder="City, country"></label>
       <div class="uw-row">
         <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
         <label>Interested in
@@ -84,6 +85,7 @@ export const HRMS_WELCOME_POPUP = `
       name: form.name.value.trim(),
       email: form.email.value.trim(),
       company: form.company.value.trim(),
+      location: form.location.value.trim(),
       phone: form.phone.value.trim(),
       businessType: form.interest.value,
       solveProblem: "Welcome popup enquiry. Interested in: " + form.interest.value + ".",
@@ -94,6 +96,7 @@ export const HRMS_WELCOME_POPUP = `
     if (!d.name) { msg.textContent = "Please enter your name."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { msg.textContent = "Please enter a valid work email."; return; }
     if (!d.company) { msg.textContent = "Please enter your company name."; return; }
+    if (!d.location) { msg.textContent = "Please enter your company location."; return; }
     if (d.phone && !/^[+\d][\d\s-]{6,}$/.test(d.phone)) { msg.textContent = "Please enter a valid phone number."; return; }
     btn.disabled = true;
     btn.textContent = "Sending...";

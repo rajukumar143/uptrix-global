@@ -24,8 +24,9 @@ export default function ServicesPage() {
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [serverError, setServerError] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string; phone?: string; consent?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string; location?: string; phone?: string; consent?: string }>({});
   const [company, setCompany] = useState("");
+  const [companyLocation, setCompanyLocation] = useState("");
   const [dialCode, setDialCode] = useState("+91");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [consent, setConsent] = useState(false);
@@ -38,10 +39,11 @@ export default function ServicesPage() {
 
   const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    const found: { name?: string; email?: string; company?: string; phone?: string; consent?: string } = {};
+    const found: { name?: string; email?: string; company?: string; location?: string; phone?: string; consent?: string } = {};
     if (!name.trim()) found.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) found.email = "Please enter a valid work email.";
     if (!company.trim()) found.company = "Please enter your company name.";
+    if (!companyLocation.trim()) found.location = "Please enter your company location.";
     if (!/^\d{6,15}$/.test(phoneNumber.replace(/[\s-]/g, ""))) found.phone = "Please enter a valid phone number.";
     if (!consent) found.consent = "Please agree to the privacy policy to continue.";
     setErrors(found);
@@ -54,6 +56,7 @@ export default function ServicesPage() {
     fd.set("name", name);
     fd.set("email", email);
     fd.set("company", company);
+    fd.set("location", companyLocation);
     fd.set("phone", `${dialCode} ${phoneNumber.trim()}`);
     fd.set("businessType", "Services enquiry");
     fd.set("solveProblem", `Services: ${chosen.length ? chosen.join(", ") : "not chosen"}. ${message}`.slice(0, 600));
@@ -382,6 +385,11 @@ export default function ServicesPage() {
                     <span className="text-[13px] font-bold text-slate-900">Company name*</span>
                     <input name="company" type="text" autoComplete="organization" value={company} placeholder="Your company" onChange={(e) => { setCompany(e.target.value); setErrors((x) => ({ ...x, company: undefined })); }} className="h-12 rounded-xl border border-[#D0D5DD] bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none" />
                     {errors.company && <span className="text-[13px] font-medium text-rose-700">{errors.company}</span>}
+                  </label>
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-slate-900">Company location*</span>
+                    <input name="location" type="text" autoComplete="address-level2" value={companyLocation} placeholder="City, country" onChange={(e) => { setCompanyLocation(e.target.value); setErrors((x) => ({ ...x, location: undefined })); }} className="h-12 rounded-xl border border-[#D0D5DD] bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none" />
+                    {errors.location && <span className="text-[13px] font-medium text-rose-700">{errors.location}</span>}
                   </label>
                   <div className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-slate-900">Services you need</span>

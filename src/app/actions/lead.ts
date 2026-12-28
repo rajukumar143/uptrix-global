@@ -26,6 +26,7 @@ const clean = (v: FormDataEntryValue | null | undefined, max: number) =>
 const formSchema = z.object({
   name: z.string().min(1).max(120),
   company: z.string().max(150),
+  location: z.string().max(150).optional(),
   email: z.union([z.literal(""), z.string().email().max(150)]),
   // Phone is optional: the HRMS demo form does not ask for it. A number, if given, must look like one.
   phone: z.union([z.literal(""), z.string().regex(/^[+\d][\d\s-]{6,}$/).max(40)]),
@@ -67,6 +68,7 @@ export async function submitLead(formData: FormData): Promise<LeadResult> {
 
   const name = clean(formData.get("name"), 120);
   const company = clean(formData.get("company"), 150);
+  const location = clean(formData.get("location"), 150);
   const email = clean(formData.get("email"), 150);
   const phone = clean(formData.get("phone"), 40);
   const businessType = clean(formData.get("businessType") || formData.get("type"), 120);
@@ -81,7 +83,7 @@ export async function submitLead(formData: FormData): Promise<LeadResult> {
   const pageUrl = clean(formData.get("pageUrl"), 400) || refererUrl;
   const source = clean(formData.get("source"), 150) || "Website Form";
 
-  const parsed = formSchema.safeParse({ name, company, email, phone, businessType, solveProblem, pageUrl, source });
+  const parsed = formSchema.safeParse({ name, company, location, email, phone, businessType, solveProblem, pageUrl, source });
   if (!parsed.success) {
     return { ok: false, error: "Please check the form fields and try again." };
   }
@@ -97,6 +99,7 @@ export async function submitLead(formData: FormData): Promise<LeadResult> {
     source,
     name,
     company: company || "Not specified",
+    location: location || "",
     email: email || "",
     phone,
     businessType: businessType || "General",
