@@ -40,7 +40,10 @@ export function middleware(request: NextRequest) {
   }
 
   // Detect Host / Subdomain (supports local port forwarding and reverse proxies)
-  const rawHost = request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host || "";
+  // Requests through a Cloudflare quick tunnel (*.trycloudflare.com) use the Host header set by cloudflared, so the tunnel name does not hide the real site.
+  const forwardedHost = request.headers.get("x-forwarded-host") || "";
+  const throughTunnel = forwardedHost.toLowerCase().endsWith(".trycloudflare.com");
+  const rawHost = (!throughTunnel && forwardedHost) || request.headers.get("host") || request.nextUrl.host || "";
   const hostname = rawHost.toLowerCase().split(":")[0];
 
   // 1. OLD ADMIN SUBDOMAIN: admin.localhost or admin.uptrixglobal.com -> Redirect to proud.
@@ -109,6 +112,12 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL("/it-suite", request.url), 308);
     }
     if (path.startsWith("/images/") || path.startsWith("/fonts/")) {
+      return NextResponse.next();
+    }
+    if (path.startsWith("/demo/")) {
+      return NextResponse.next();
+    }
+    if (path === "/api/lead") {
       return NextResponse.next();
     }
     if (HRMS_PAGES.some((root) => isPathOrChild(path, root))) {

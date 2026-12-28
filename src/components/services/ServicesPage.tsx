@@ -24,7 +24,12 @@ export default function ServicesPage() {
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [serverError, setServerError] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string; location?: string; phone?: string; consent?: string }>({});
+  const [company, setCompany] = useState("");
+  const [companyLocation, setCompanyLocation] = useState("");
+  const [dialCode, setDialCode] = useState("+91");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [consent, setConsent] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -34,9 +39,13 @@ export default function ServicesPage() {
 
   const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    const found: { name?: string; email?: string } = {};
+    const found: { name?: string; email?: string; company?: string; location?: string; phone?: string; consent?: string } = {};
     if (!name.trim()) found.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) found.email = "Please enter a valid work email.";
+    if (!company.trim()) found.company = "Please enter your company name.";
+    if (!companyLocation.trim()) found.location = "Please enter your company location.";
+    if (!/^\d{6,15}$/.test(phoneNumber.replace(/[\s-]/g, ""))) found.phone = "Please enter a valid phone number.";
+    if (!consent) found.consent = "Please agree to the privacy policy to continue.";
     setErrors(found);
     if (Object.keys(found).length) return;
 
@@ -46,6 +55,9 @@ export default function ServicesPage() {
     const fd = new FormData(ev.currentTarget);
     fd.set("name", name);
     fd.set("email", email);
+    fd.set("company", company);
+    fd.set("location", companyLocation);
+    fd.set("phone", `${dialCode} ${phoneNumber.trim()}`);
     fd.set("businessType", "Services enquiry");
     fd.set("solveProblem", `Services: ${chosen.length ? chosen.join(", ") : "not chosen"}. ${message}`.slice(0, 600));
     fd.set("source", "Services Page Enquiry");
@@ -343,7 +355,7 @@ export default function ServicesPage() {
                   <p className="text-sm text-slate-600">We’ll review your note and reply with next steps.</p>
                 </div>
               ) : (
-                <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5" aria-label="Services enquiry">
+                <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4 rounded-2xl border border-[#E4E9F2] bg-[#F5F7FB] p-6 sm:p-7" aria-label="Services enquiry">
                   {serverError && <div role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{serverError}</div>}
                   <label className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-slate-900">Your name</span>
@@ -354,6 +366,30 @@ export default function ServicesPage() {
                     <span className="text-[13px] font-bold text-slate-900">Work email</span>
                     <input name="email" type="email" autoComplete="email" value={email} placeholder="priya@company.com" onChange={(e) => { setEmail(e.target.value); setErrors((x) => ({ ...x, email: undefined })); }} aria-invalid={!!errors.email} className={`${field} ${errors.email ? "border-rose-400" : ""}`} />
                     {errors.email && <span className="text-[13px] font-medium text-rose-700">{errors.email}</span>}
+                  </label>
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-slate-900">Phone number*</span>
+                    <div className="flex gap-2">
+                      <select aria-label="Country code" value={dialCode} onChange={(e) => setDialCode(e.target.value)} className="h-12 rounded-xl border border-[#D0D5DD] bg-white px-3 text-[15px] text-slate-900 focus:border-indigo-brand focus:outline-none">
+                        <option value="+91">India (+91)</option>
+                        <option value="+1">USA (+1)</option>
+                        <option value="+44">UK (+44)</option>
+                        <option value="+971">UAE (+971)</option>
+                        <option value="+65">Singapore (+65)</option>
+                      </select>
+                      <input name="phone_number" type="tel" autoComplete="tel-national" value={phoneNumber} placeholder="98765 43210" onChange={(e) => { setPhoneNumber(e.target.value); setErrors((x) => ({ ...x, phone: undefined })); }} className="h-12 min-w-0 flex-1 rounded-xl border border-[#D0D5DD] bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none" />
+                    </div>
+                    {errors.phone && <span className="text-[13px] font-medium text-rose-700">{errors.phone}</span>}
+                  </label>
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-slate-900">Company name*</span>
+                    <input name="company" type="text" autoComplete="organization" value={company} placeholder="Your company" onChange={(e) => { setCompany(e.target.value); setErrors((x) => ({ ...x, company: undefined })); }} className="h-12 rounded-xl border border-[#D0D5DD] bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none" />
+                    {errors.company && <span className="text-[13px] font-medium text-rose-700">{errors.company}</span>}
+                  </label>
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-slate-900">Company location*</span>
+                    <input name="location" type="text" autoComplete="address-level2" value={companyLocation} placeholder="City, country" onChange={(e) => { setCompanyLocation(e.target.value); setErrors((x) => ({ ...x, location: undefined })); }} className="h-12 rounded-xl border border-[#D0D5DD] bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none" />
+                    {errors.location && <span className="text-[13px] font-medium text-rose-700">{errors.location}</span>}
                   </label>
                   <div className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-slate-900">Services you need</span>
@@ -376,12 +412,19 @@ export default function ServicesPage() {
                   </div>
                   <label className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-slate-900">About your project</span>
-                    <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What do you want to build, connect or fix?" className="min-h-[110px] w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none focus:ring-2 focus:ring-indigo-brand/20" />
+                    <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What do you want to build, connect or fix?" className="min-h-[110px] w-full resize-y rounded-xl border border-[#D0D5DD] bg-white px-3.5 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-brand focus:outline-none focus:ring-2 focus:ring-indigo-brand/20" />
                   </label>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="flex items-start gap-2.5 text-[13px] leading-relaxed text-slate-700">
+                      <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErrors((x) => ({ ...x, consent: undefined })); }} className="mt-1 h-4 w-4 shrink-0 accent-indigo-brand" />
+                      <span>By submitting this form, you consent to Uptrix collecting and processing your personal information in accordance with our <Link href="/privacy" className="font-semibold text-indigo-brand underline underline-offset-2">Privacy Policy</Link> for the purpose of responding to your request and providing our services.*</span>
+                    </label>
+                    {errors.consent && <span className="text-[13px] font-medium text-rose-700">{errors.consent}</span>}
+                  </div>
                   {/* Hidden from people, filled in by bots. Submissions with it filled are dropped by the server. */}
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                   <TurnstileField />
-                  <button type="submit" disabled={status === "loading"} className={`${btnPrimary} w-full disabled:cursor-not-allowed disabled:opacity-70`}>
+                  <button type="submit" disabled={status === "loading"} className={`inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] text-base font-bold text-white transition hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-70`}>
                     {status === "loading" ? "Sending..." : "Send my enquiry"} <span aria-hidden>→</span>
                   </button>
                 </form>
