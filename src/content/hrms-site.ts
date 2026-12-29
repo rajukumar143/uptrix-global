@@ -1,4 +1,4 @@
-import { HRMS_PAGE_DEFAULTS } from "./hrms-pages.generated";
+import { HRMS_ALL_PAGE_DEFAULTS } from "./hrms-live.generated";
 // Editable copy for the HRMS subdomain: the home page and the HR, IT and Finance suite pages.
 // The admin dashboard edits this under "HRMS subdomain" and saves it to content/site.json.
 // Icons and accent colours are stored by name (for example "people" or "hr") and resolved to
@@ -680,7 +680,7 @@ const HOME_TEXT = {
 
 export const hrmsDefaults = {
   // Pages rendered from their templates (home now; HR and IT to follow).
-  pages: HRMS_PAGE_DEFAULTS,
+  pages: HRMS_ALL_PAGE_DEFAULTS,
   ...HOME_TEXT,
   submenu: SUBMENU,
   orbit: ORBIT,
