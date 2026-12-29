@@ -1,25 +1,31 @@
-// The HRMS subdomain content is one page ("hrms") with four parts that the admin dashboard edits separately:
-// the home page, the HR and IT suite pages (both under "pages") and the Finance suite page (its own object).
-import { HRMS_PAGE_LAYOUTS } from "./hrms-pages.generated";
+// The HRMS subdomain content is one page ("hrms") with one object per page of the subdomain.
+// The admin dashboard edits each page separately. "finance" is the main-site Finance suite; "hrms_finance" is the HRMS Finance page.
+import { HRMS_ALL_PAGE_LAYOUTS } from "./hrms-live.generated";
 
-export type HrmsPart = "home" | "hr" | "it" | "finance";
+export type HrmsPart = "home" | "hr" | "it" | "hrms_finance" | "ai" | "finance";
 
 export const HRMS_PART_TITLES: Record<HrmsPart, string> = {
   home: "HRMS home page",
   hr: "HRMS HR suite page",
   it: "HRMS IT suite page",
-  finance: "HRMS Finance suite page",
+  hrms_finance: "HRMS Finance page",
+  ai: "HRMS AI assistant page",
+  finance: "Finance suite page (main site)",
 };
 
 // Parts that still live in the suite objects of the content.
 const SUITE_KEY: Partial<Record<HrmsPart, string>> = {
-  hr: "hrSuite",
-  it: "itSuite",
   finance: "financeSuite",
 };
 
-// Parts that are generated from the static page designs and stored under "pages".
-const PAGE_PARTS: HrmsPart[] = ["home", "hr", "it"];
+// The key of each HRMS page inside the "pages" object.
+const PAGE_KEY: Partial<Record<HrmsPart, string>> = {
+  home: "home",
+  hr: "hr",
+  it: "it",
+  hrms_finance: "finance",
+  ai: "ai",
+};
 
 export function isHrmsPart(value: unknown): value is HrmsPart {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(HRMS_PART_TITLES, value);
@@ -27,9 +33,10 @@ export function isHrmsPart(value: unknown): value is HrmsPart {
 
 // The fields the editor shows for one part.
 export function editablePart(obj: Record<string, unknown>, part: HrmsPart): Record<string, unknown> {
-  if (PAGE_PARTS.includes(part)) {
+  const pageKey = PAGE_KEY[part];
+  if (pageKey) {
     const pages = obj.pages as Record<string, unknown> | undefined;
-    const value = pages?.[part];
+    const value = pages?.[pageKey];
     return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   }
   const inner = obj[SUITE_KEY[part] as string];
@@ -38,9 +45,10 @@ export function editablePart(obj: Record<string, unknown>, part: HrmsPart): Reco
 
 // Put the edited fields of one part back into the full HRMS content.
 export function storePart(current: Record<string, unknown>, edited: Record<string, unknown>, part: HrmsPart): Record<string, unknown> {
-  if (PAGE_PARTS.includes(part)) {
+  const pageKey = PAGE_KEY[part];
+  if (pageKey) {
     const pages = (current.pages as Record<string, unknown> | undefined) ?? {};
-    return { ...current, pages: { ...pages, [part]: edited } };
+    return { ...current, pages: { ...pages, [pageKey]: edited } };
   }
   return { ...current, [SUITE_KEY[part] as string]: edited };
 }
@@ -59,8 +67,10 @@ const SUITE_LAYOUT: LayoutSection[] = [
 ];
 
 export const HRMS_LAYOUTS: Record<HrmsPart, LayoutSection[]> = {
-  home: HRMS_PAGE_LAYOUTS.home as LayoutSection[],
-  hr: HRMS_PAGE_LAYOUTS.hr as LayoutSection[],
-  it: HRMS_PAGE_LAYOUTS.it as LayoutSection[],
+  home: HRMS_ALL_PAGE_LAYOUTS.home as LayoutSection[],
+  hr: HRMS_ALL_PAGE_LAYOUTS.hr as LayoutSection[],
+  it: HRMS_ALL_PAGE_LAYOUTS.it as LayoutSection[],
+  hrms_finance: HRMS_ALL_PAGE_LAYOUTS.finance as LayoutSection[],
+  ai: HRMS_ALL_PAGE_LAYOUTS.ai as LayoutSection[],
   finance: SUITE_LAYOUT,
 };

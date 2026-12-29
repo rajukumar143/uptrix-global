@@ -6,12 +6,14 @@ import { usePathname } from "next/navigation";
 import { logout } from "@/app/admin/actions";
 import type { pageInfo, PageKey } from "@/content";
 
-// The HRMS subdomain page is split into four parts in the sidebar.
+// The HRMS subdomain pages are split into parts in the sidebar.
 const HRMS_PART_LINKS = [
   { part: "home", label: "HRMS home page", icon: "🏠" },
   { part: "hr", label: "HRMS HR suite", icon: "👥" },
   { part: "it", label: "HRMS IT suite", icon: "💻" },
-  { part: "finance", label: "HRMS Finance suite", icon: "💰" },
+  { part: "hrms_finance", label: "HRMS Finance page", icon: "💰" },
+  { part: "ai", label: "HRMS AI assistant page", icon: "🤖" },
+  { part: "finance", label: "Finance suite (main site)", icon: "🏦" },
 ];
 
 const PAGE_ICONS: Record<string, string> = {
