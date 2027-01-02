@@ -396,7 +396,6 @@ export const videoTestimonialsDefaults = {
   ],
 };
 
-export type VideoTestimonialsContent = typeof videoTestimonialsDefaults;
 
 /** The YouTube video ID from any common YouTube link, or "" if it isn't one. */
 export function youtubeId(link: string) {
@@ -460,5 +459,4 @@ export const reviewsDefaults = {
     },
   ],
 };
-
-export type ReviewsContent = typeof reviewsDefaults;
+

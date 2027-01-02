@@ -71,9 +71,6 @@ export async function readText(segments: string[]) {
   return fs.readFile(containedPath(segments), "utf8");
 }
 
-export function readBytesSync(segments: string[]) {
-  return readFileSync(containedPath(segments));
-}
 
 export async function readBytes(segments: string[]) {
   return fs.readFile(containedPath(segments));

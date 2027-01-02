@@ -338,12 +338,4 @@ export async function deletePost(id: string) {
   });
 }
 
-export async function restorePostBackup(id: string, backupFile: string) {
-  if (!/^[a-f0-9]+$/.test(id) || !backupFile.startsWith(`${id}-`) || !backupFile.endsWith(".json")) {
-    throw new Error("Invalid blog post backup.");
-  }
-  const post = postSchema.parse(JSON.parse(await readText(["backups", "blog", backupFile])));
-  if (post.id !== id) throw new Error("Blog backup does not match the requested post.");
-  return savePost(post, id);
-}
 import "server-only";

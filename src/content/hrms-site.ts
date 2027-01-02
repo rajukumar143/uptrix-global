@@ -16,12 +16,6 @@ const ACCENTS: Record<string, Accent> = {
   ai: { bg: "#FFF1DC", fg: "#8A4600" },
 };
 
-export const TONE_STYLE: Record<Tone, Accent> = {
-  ok: { bg: "#E6F4E0", fg: "#2E6B1E" },
-  wait: { bg: "#FFF1DC", fg: "#8A4600" },
-  info: { bg: "#E3EFFC", fg: "#0058B0" },
-  new: { bg: "#EFEAFF", fg: "#3F289D" },
-};
 
 // ----- Copy taken from the suite and home page designs (see the notes in each section) -----
 

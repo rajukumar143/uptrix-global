@@ -39,5 +39,4 @@ export const blogDefaults = {
     logoPath: "/logo-dark.png",
   },
 };
-
-export type BlogContent = typeof blogDefaults;
+
