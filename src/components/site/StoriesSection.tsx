@@ -202,9 +202,14 @@ export default function StoriesSection({
                     </div>
                     <blockquote className="text-base leading-relaxed font-semibold text-pulse-ink">&quot;{r.quote}&quot;</blockquote>
                     <figcaption className="mt-auto flex items-center gap-3 border-t border-pulse-line pt-4">
-                      <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-pulse-soft text-sm font-extrabold text-pulse">
-                        {(r.name || r.company || "?").trim()[0]?.toUpperCase()}
-                      </span>
+                      {r.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={r.photo} alt="" aria-hidden className="h-10 w-10 shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-pulse-soft text-sm font-extrabold text-pulse">
+                          {(r.name || r.company || "?").trim()[0]?.toUpperCase()}
+                        </span>
+                      )}
                       <span className="flex min-w-0 flex-col text-sm leading-snug">
                         <span className="font-bold text-pulse-ink">{[r.name, r.role].filter(Boolean).join(", ")}</span>
                         <span className="text-pulse-subtle">{r.company}</span>

@@ -507,7 +507,7 @@ const LIVE_DEFAULTS: Record<string, Record<string, Record<string, string>>> = {
     },
     "sec_3": {
       "t1_add_ons": "ADD-ONS",
-      "t2_hire_with_confidence_grow": "Hire with confidence. Grow skills after day one.",
+      "t2_hire_with_confidence_grow": "Extend your HR Suite when your team is ready.",
       "t3_switch_on_these_add": "Switch on these add-ons when you need them. Both work on the same employee record as the rest of the HR Suite.",
       "t4_background_verification": "Background Verification",
       "t5_add_on": "ADD-ON",
@@ -2018,7 +2018,7 @@ const LIVE_LAYOUTS: Record<string, Layout[]> = {
     },
     {
       "id": "sec_3",
-      "title": "Hire with confidence. Grow skills after day one.",
+      "title": "Extend your HR Suite when your team is ready.",
       "description": "Text in this section. Images are not editable here.",
       "keys": [
         "sec_3"
